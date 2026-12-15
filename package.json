@@ -1,0 +1,21 @@
+{
+  "name": "veloce-agentic-ecommerce-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic E-Commerce Admin & Inventory Management System with Natural-Language Prompts, Agent JSON APIs, and MCP Server",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install && npm --prefix mcp-server install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:mcp": "npm --prefix mcp-server run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:mcp": "npm --prefix mcp-server run build",
+    "build:all": "npm run build:backend && npm run build:frontend && npm run build:mcp",
+    "prisma:generate": "npm --prefix backend run prisma:generate",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate",
+    "prisma:seed": "npm --prefix backend run prisma:seed",
+    "prisma:reset": "npm --prefix backend run prisma:reset",
+    "generate:samples": "npm --prefix backend run generate:samples"
+  }
+}

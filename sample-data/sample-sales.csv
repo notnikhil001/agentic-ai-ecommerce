@@ -1,0 +1,6 @@
+orderNumber,sku,productName,quantitySold,unitPrice,revenue,orderDate,channel,status
+ORD-SAMPLE-001,VEL-FTW-001,Veloce Stride Pro Running Shoe,2,6499,12998,2026-12-01,D2C Web,COMPLETED
+ORD-SAMPLE-002,VEL-APP-001,DryFit Momentum Running Tee,4,1499,5996,2026-12-03,Mobile App,COMPLETED
+ORD-SAMPLE-003,VEL-FTW-004,Veloce Court Classic Low,3,4299,12897,2026-12-05,D2C Web,COMPLETED
+ORD-SAMPLE-004,VEL-ACC-001,ProGrip Compression Socks (3-Pack),10,799,7990,2026-12-08,Marketplace,COMPLETED
+ORD-SAMPLE-005,VEL-EQP-001,Align Pro TPE Yoga Mat 6mm,5,1899,9495,2026-12-10,B2B Direct,COMPLETED

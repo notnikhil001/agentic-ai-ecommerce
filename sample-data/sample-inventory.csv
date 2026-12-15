@@ -1,0 +1,7 @@
+name,sku,brand,category,description,price,costPrice,availableQuantity,reorderLevel,status
+Veloce Marathon Carbon X,VEL-FTW-101,Veloce Athletics,Footwear,Race-day carbon fiber marathon shoe with ultralight mesh.,8999,3900,35,10,ACTIVE
+Veloce Tempo Knit Slip-On,VEL-FTW-102,Veloce Athletics,Footwear,Everyday recovery slip-on sneaker with cushioned EVA sole.,3499,1400,52,15,ACTIVE
+AeroVent Half-Zip Pullover,VEL-APP-101,Veloce Athletics,Apparel,Breathable thermal layer for early morning runs.,2699,1050,28,10,ACTIVE
+Veloce Seamless Studio Leggings,VEL-APP-102,Veloce Athletics,Apparel,High-waisted compressive training tights with side pocket.,2199,820,9,12,ACTIVE
+ProTrack GPS Armband,VEL-ACC-101,Veloce Athletics,Accessories,Sweatproof neoprene smartphone armband for runners.,699,210,64,15,ACTIVE
+CoreBalance Foam Roller 45cm,VEL-EQP-101,Veloce Athletics,Equipment,High-density EPP muscle recovery foam roller.,1299,450,18,8,ACTIVE

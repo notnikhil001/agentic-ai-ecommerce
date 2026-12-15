@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "veloce-ecommerce": {
+      "url": "http://localhost:4100/mcp",
+      "headers": {
+        "x-api-key": "YOUR_AGENT_API_KEY_HERE"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+name,sku,category,price,availableQuantity
+Veloce Valid Bottle,VEL-ERR-001,Accessories,899,20
+Veloce Bad Price Item,VEL-ERR-002,Apparel,-100,10
+Veloce Bad Stock Item,VEL-ERR-003,Footwear,2999,-5

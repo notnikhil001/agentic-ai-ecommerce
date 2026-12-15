@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  INVENTORY_MANAGER
+  ANALYST
+}
+
+enum ProductStatus {
+  ACTIVE
+  DRAFT
+  ARCHIVED
+}
+
+enum MovementType {
+  ADD
+  REDUCE
+  SET
+  SALE
+  IMPORT
+}
+
+enum SaleStatus {
+  COMPLETED
+  PENDING
+  CANCELLED
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ANALYST)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  agentsCreated Agent[]
+
+  @@map("users")
+}
+
+model Product {
+  id                String        @id @default(cuid())
+  name              String
+  sku               String        @unique
+  brand             String        @default("Veloce Athletics")
+  category          String
+  description       String?
+  price             Float
+  costPrice         Float         @default(0)
+  availableQuantity Int           @default(0)
+  reorderLevel      Int           @default(10)
+  status            ProductStatus @default(ACTIVE)
+  imageUrl          String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  movements InventoryMovement[]
+  sales     Sale[]
+
+  @@index([category])
+  @@index([status])
+  @@map("products")
+}
+
+model InventoryMovement {
+  id             String       @id @default(cuid())
+  productId      String
+  type           MovementType
+  quantityChange Int
+  previousQty    Int
+  newQty         Int
+  reason         String?
+  performedBy    String?
+  createdAt      DateTime     @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([createdAt])
+  @@map("inventory_movements")
+}
+
+model Sale {
+  id           String     @id @default(cuid())
+  orderNumber  String     @unique
+  productId    String
+  quantitySold Int
+  unitPrice    Float
+  revenue      Float
+  orderDate    DateTime   @default(now())
+  status       SaleStatus @default(COMPLETED)
+  customerName String?
+  channel      String     @default("D2C Web")
+  createdAt    DateTime   @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([orderDate])
+  @@index([status])
+  @@map("sales")
+}
+
+model Agent {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  keyPrefix   String
+  keyHash     String    @unique
+  permissions String[]
+  isActive    Boolean   @default(true)
+  lastUsedAt  DateTime?
+  createdById String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@map("agents")
+}
